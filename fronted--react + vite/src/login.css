@@ -1,0 +1,131 @@
+/* Barra superior */
+.barra {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 14px 40px;
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.barra h1 {
+  margin: 0;
+  font-size: 24px;
+  color: white;
+}
+
+/* Contenedor centrado */
+.login-fondo {
+  min-height: calc(100vh - 70px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Tarjeta de cristal */
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 34px 30px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  color: white;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(96, 165, 250, 0.25);
+  animation: entrada 0.5s ease;
+}
+
+@keyframes entrada {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.login-card h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.login-sub {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: #cbd5e1;
+}
+
+/* Campos */
+.login-card input {
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  color: white;
+  outline: none;
+}
+
+.login-card input::placeholder {
+  color: #cbd5e1;
+}
+
+.login-card input:focus {
+  border-color: #60a5fa;
+}
+
+/* Botón */
+.btn-principal {
+  padding: 12px;
+  margin-top: 6px;
+  background: #2563eb;
+  border: none;
+  border-radius: 20px;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.btn-principal:hover {
+  background: #1d4ed8;
+  box-shadow: 0 4px 14px rgba(96, 165, 250, 0.5);
+}
+
+.btn-principal:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* Enlace para cambiar entre login y registro */
+.cambiar-modo {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: #cbd5e1;
+}
+
+.cambiar-modo span {
+  color: #60a5fa;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.cambiar-modo span:hover {
+  text-decoration: underline;
+}
+
+/* Mensajes de error */
+.error {
+  color: #ff8a8a;
+  font-weight: bold;
+  margin: 0;
+  font-size: 14px;
+}

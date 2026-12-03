@@ -4,18 +4,22 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "auth": "nodemon login.js",
+    "catalogo": "nodemon catalogo.js",
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "nodemon index.js"
+    "dev": "concurrently \"npm:auth\" \"npm:catalogo\""
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "bcryptjs": "^3.0.3",
     "cors": "^2.8.6",
     "express": "^5.3.0",
     "mysql2": "^3.24.6"
   },
   "devDependencies": {
+    "concurrently": "^10.0.7",
     "nodemon": "^3.1.14"
   }
 }
