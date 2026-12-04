@@ -17,6 +17,8 @@ function Catalogo() {
   const [categoriaActiva, setCategoriaActiva] = useState('Todos')
   const [aviso, setAviso] = useState('')
   const [carritoAbierto, setCarritoAbierto] = useState(false)
+  const [precioMin, setPrecioMin] = useState('')
+  const [precioMax, setPrecioMax] = useState('')
   const [carrito, setCarrito] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem(claveCarrito)) || []
@@ -98,7 +100,7 @@ function Catalogo() {
           return
         }
 
-        localStorage.removeItem(claveCarrito)   // deja el carrito vacío en el navegador
+        localStorage.removeItem(claveCarrito)  
         setCarritoAbierto(false)
         mostrarAviso('¡Gracias por tu compra!')
         setTimeout(() => window.location.reload(), 1200)
@@ -112,7 +114,12 @@ function Catalogo() {
 
   // ---------- Datos ----------
   useEffect(() => {
-    fetch(`http://localhost:5013/api/productos?nombre=${busqueda}`)
+    const params = new URLSearchParams()
+    if (busqueda) params.append('nombre', busqueda)
+    if (precioMin) params.append('min', precioMin)
+    if (precioMax) params.append('max', precioMax)
+
+    fetch(`http://localhost:5013/api/productos?${params.toString()}`)
       .then(res => res.json())
       .then(data => {
         if (Array.isArray(data)) {
@@ -123,7 +130,7 @@ function Catalogo() {
         }
       })
       .catch(() => setError('No se pudo conectar con la API del catálogo (puerto 5013)'))
-  }, [busqueda])
+  },  [busqueda, precioMin, precioMax])
 
   useEffect(() => {
     fetch('http://localhost:5013/api/categorias')
@@ -192,6 +199,32 @@ function Catalogo() {
           </button>
   ))}
       </nav>
+
+      <div className="filtro-precio">
+        <span>Precio:</span>
+        <input
+          type="number"
+          min="0"
+          placeholder="Mínimo"
+          value={precioMin}
+          onChange={e => setPrecioMin(e.target.value)}
+        />
+        <input
+          type="number"
+          min="0"
+          placeholder="Máximo"
+          value={precioMax}
+          onChange={e => setPrecioMax(e.target.value)}
+        />
+        {(precioMin || precioMax) && (
+          <button
+            className="btn-limpiar"
+            onClick={() => { setPrecioMin(''); setPrecioMax('') }}
+          >
+            Limpiar
+          </button>
+  )}
+</div>
 
       <main className="contenedor">
         {error && <p className="error">{error}</p>}

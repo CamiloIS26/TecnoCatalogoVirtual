@@ -1,0 +1,5 @@
+# Dependencias: se instalan con "npm install", no se suben
+node_modules/
+
+# Datos de conexión a la base de datos (usuario y contraseña)
+.env
