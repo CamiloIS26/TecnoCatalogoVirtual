@@ -12,7 +12,7 @@ app.get('/api/productos', (req, res) => {
     const condiciones = [];
     const params = [];
 
-    if (nombre) {
+    if (nombre) {                                   //filtro por precios 
         condiciones.push('p.nombre LIKE ?');
         params.push(`%${nombre}%`);
     }
@@ -38,7 +38,7 @@ app.get('/api/productos', (req, res) => {
     });
 });
 
-app.get('/api/categorias', (req, res) => {
+app.get('/api/categorias', (req, res) => {       // Endpoint para obtener todas las categorías
     db.query('SELECT * FROM categorias', (err, result) => {
         if (err) {
             console.error('Error MySQL:', err.message);
@@ -47,7 +47,7 @@ app.get('/api/categorias', (req, res) => {
         res.json(result);
     });
 });
-app.post('/api/comprar', async (req, res) => {
+app.post('/api/comprar', async (req, res) => {        // Endpoint para procesar la compra
     const items = req.body && req.body.items;
 
     if (!Array.isArray(items) || items.length === 0) {

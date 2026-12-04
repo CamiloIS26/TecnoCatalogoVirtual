@@ -113,7 +113,7 @@ function Catalogo() {
   const total = carrito.reduce((suma, i) => suma + i.precio * i.cantidad, 0)
 
   // ---------- Datos ----------
-  useEffect(() => {
+  useEffect(() => {                                   //filtro por precios
     const params = new URLSearchParams()
     if (busqueda) params.append('nombre', busqueda)
     if (precioMin) params.append('min', precioMin)
